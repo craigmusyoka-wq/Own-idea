@@ -14,11 +14,11 @@ if (toggleButton) {
   toggleButton.addEventListener("click", function () {
     if (isOpen) {
       details.hidden = true;
-      toggleButton.textContent = "Show this week's details";
+      toggleButton.textContent = "Show Our Promises";
       isOpen = false;
     } else {
       details.hidden = false;
-      toggleButton.textContent = "Hide this week's details";
+      toggleButton.textContent = "Hide Our Promises";
       isOpen = true;
     }
     console.log("Box open:", isOpen);
