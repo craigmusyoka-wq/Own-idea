@@ -1,13 +1,13 @@
 # Kawaya Poultry
 
 ## What this site is
-One or two sentences.
+An online Shopping site majoring on poultry products.
 
 ## Who it is for
-[Your user] and what they need from it.
+Customers interested in purchasing poultry products.
 
 ## How to open it
-Live site: [your GitHub Pages address]
+Visit:https://craigmusyoka-wq.github.io/Own-idea/index.html
 
 ## What it does
 - Three connected pages: Home, About, More
