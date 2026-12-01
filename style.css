@@ -2,16 +2,16 @@
    Day 3: change the two colours, check contrast, then switch on the media query. */
 
 :root {
-  --main-colour: #1a2a3a;    /* header background */
-  --accent-colour: #b45f06;  /* buttons and focus outline; passes 4.5:1 on white */
+  --main-colour: lab(3.9% 17.48 6.16);    /* header background */
+  --accent-colour: lab(98.59% -9.68 26.02);  /* buttons and focus outline; passes 4.5:1 on white */
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
   line-height: 1.6;
   margin: 0;
   color: #1a1a1a;
-  background: #ffffff;
+  background:lab(98.59% -9.68 26.02) ;
 }
 
 header {
