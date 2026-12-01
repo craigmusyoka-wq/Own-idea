@@ -16,7 +16,7 @@ body {
 
 header {
   background: var(--main-colour);
-  color:lab(98.59% -9.68 26.02) ;
+  color:lab(98.59% -9.68 26.02);
   padding: 16px;
 }
 
