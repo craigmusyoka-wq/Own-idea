@@ -23,13 +23,8 @@ if (toggleButton) {
     }
     console.log("Box open:", isOpen);
   });
-}
-.wave{
-  transform: translateY(100%);
-}
-.active .wave{
-  transform: translateY(10%)
-}
+
+
 
 // Day 4, Block 2: first add the list section to index.html (the page gives you the HTML),
 // then delete the slash-star line below and the star-slash line at the end to switch this on.
