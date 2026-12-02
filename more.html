@@ -20,206 +20,221 @@
   <main>
     <h1>Available Products</h1>
    
+    
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Poultry Shop</title>
 
-<title>My Online Shop</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+        h1, h2 {
+            text-align: center;
+            color: #333;
+        }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f4f6f4;
-    color: #333;
-}
+        .products {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
 
-/* HEADER */
-header {
-    background: #14532d;
-    color: white;
-    padding: 22px;
-    text-align: center;
-}
+        .product {
+            background: white;
+            padding: 20px;
+            width: 220px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
 
-header h1 {
-    margin-bottom: 8px;
-}
+        .product img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
 
-/* MAIN CONTAINER */
-.container {
-    width: 90%;
-    max-width: 1200px;
-    margin: 30px auto;
-}
+        button {
+            background: #228B22;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
 
-h2 {
-    margin-bottom: 20px;
-    color: #14532d;
-}
+        button:hover {
+            background: #145214;
+        }
 
-/* PRODUCT GRID */
-.products {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 22px;
-}
+        /* PRODUCT QUANTITY INPUT */
 
-.product {
-    background: white;
-    border-radius: 12px;
-    padding: 20px;
-    text-align: center;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-}
+        .quantity-input {
+            width: 80px;
+            padding: 9px;
+            margin: 10px auto;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 16px;
+            display: block;
+        }
 
-.product img {
-    width: 100%;
-    height: 170px;
-    object-fit: cover;
-    border-radius: 8px;
-}
+        .cart {
+            background: white;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
 
-.product h3 {
-    margin: 15px 0 8px;
-}
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #ddd;
+            padding: 12px 0;
+            flex-wrap: wrap;
+        }
 
-.price {
-    color: #15803d;
-    font-weight: bold;
-    margin: 12px;
-    font-size: 19px;
-}
+        .remove {
+            background: red;
+            padding: 7px 10px;
+        }
 
-.product input {
-    width: 90px;
-    padding: 9px;
-    text-align: center;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    margin: 10px;
-}
+        .total {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: right;
+        }
 
-button {
-    border: none;
-    padding: 11px 16px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: 0.2s;
-}
+        .checkout {
+            width: 100%;
+            margin-top: 15px;
+            background: #007bff;
+        }
 
-.add-btn {
-    background: #15803d;
-    color: white;
-    width: 100%;
-}
+        /* CART QUANTITY CONTROLS */
 
-.add-btn:hover {
-    background: #166534;
-}
+        .cart-quantity {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
 
-/* CART */
-.cart {
-    background: white;
-    margin-top: 45px;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-}
+        .cart-quantity button {
+            padding: 5px 10px;
+        }
 
-.cart-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    border-bottom: 1px solid #ddd;
-    padding: 15px 0;
-    flex-wrap: wrap;
-}
+        .cart-quantity span {
+            font-weight: bold;
+            min-width: 25px;
+            text-align: center;
+        }
 
-.cart-item input {
-    width: 80px;
-    padding: 7px;
-    text-align: center;
-}
-
-.remove-btn {
-    background: #dc2626;
-    color: white;
-}
-
-.cart-total {
-    margin-top: 20px;
-    font-size: 19px;
-    line-height: 2;
-    font-weight: bold;
-}
-
-.empty {
-    color: #777;
-    padding: 15px 0;
-}
-
-footer {
-    background: #14532d;
-    color: white;
-    text-align: center;
-    padding: 20px;
-    margin-top: 40px;
-}
-
-@media(max-width: 600px) {
-    .cart-item {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-}
-</style>
+    </style>
 </head>
 
 <body>
 
-<header>
-   
-</header>
-
-<div class="container">
-
+    <h1>My Online Poultry Shop</h1>
     <h2>Our Products</h2>
 
-    <div class="products" id="product-list"></div>
+    <div class="products">
 
-    <div class="cart">
+        <div class="product">
+            <img src="Chicks.jpg" alt="Chicks">
 
-        <h2>🛒 Shopping Cart</h2>
+            <h3>Chicks</h3>
+            <p>KSh 95.0</p>
 
-        <div id="cart-items">
-            <p class="empty">Your cart is currently empty.</p>
+            <label>Quantity:</label>
+
+            <input
+                type="number"
+                class="quantity-input"
+                id="quantity-1"
+                value="1"
+                min="1"
+                max="99999"
+                step="1"
+            >
+
+            <button onclick="addToCart('Broiler Chicken', 1000, 'quantity-1')">
+                Add to Cart
+            </button>
         </div>
 
-        <div class="cart-total">
-            <p>Total Items: <span id="total-quantity">0</span></p>
-            <p>Total Price: KSh <span id="total-price">0.00</span></p>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1506976785307-8732e854ad03?w=400" alt="Eggs">
+
+            <h3>Tray of Eggs</h3>
+            <p>KSh 450</p>
+
+            <label>Quantity:</label>
+
+            <input
+                type="number"
+                class="quantity-input"
+                id="quantity-2"
+                value="1"
+                min="1"
+                max="99999"
+                step="1"
+            >
+
+            <button onclick="addToCart('Tray of Eggs', 450, 'quantity-2')">
+                Add to Cart
+            </button>
+        </div>
+
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=400" alt="Chicken">
+
+            <h3>Layers Chicken</h3>
+            <p>KSh 1,500</p>
+
+            <label>Quantity:</label>
+
+            <input
+                type="number"
+                class="quantity-input"
+                id="quantity-3"
+                value="1"
+                min="1"
+                max="99999"
+                step="1"
+            >
+
+            <button onclick="addToCart('Layers Chicken', 1500, 'quantity-3')">
+                Add to Cart
+            </button>
         </div>
 
     </div>
 
-</div>
 
-<footer>
-    <p>&copy; 2026 My Online Poultry Shop. All Rights Reserved.</p>
-</footer>
+    <!-- SHOPPING CART -->
 
-<script>
+    <div class="cart">
 
+<<<<<<< HEAD
+        <h2>🛒 My Shopping Cart</h2>
+=======
 // PRODUCT INFORMATION
 const products = [
     {
@@ -228,237 +243,234 @@ const products = [
         price: Ksh 95.0,
         image:"Chicks.jpg"
     },
+>>>>>>> 6944200ba34e878b7985e88025a1e292a6e7ca55
 
-    {
-        id: 2,
-        name: "Layers Chicken",
-        price: 1500,
-        image: "https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=500"
-    },
+        <div id="cart-items">
+            <p>Your cart is currently empty.</p>
+        </div>
 
-    {
-        id: 3,
-        name: "Fresh Eggs (Tray)",
-        price: 450,
-        image: "https://images.unsplash.com/photo-1506976785307-8732e854ad03?w=500"
-    },
+        <p class="total">
+            Total: KSh <span id="total">0</span>
+        </p>
 
-    {
-        id: 4,
-        name: "Day Old Chicks",
-        price: 100,
-        image: "https://images.unsplash.com/photo-1551884831-bbf3cdc6469e?w=500"
-    }
-];
+        <button class="checkout" onclick="checkout()">
+            Proceed to Checkout
+        </button>
 
-// CART STORAGE
-let cart = [];
+    </div>
 
-// DISPLAY PRODUCTS
-function displayProducts() {
 
-    const productList = document.getElementById("product-list");
+    <script>
 
-    productList.innerHTML = "";
+        // CREATE AN EMPTY CART
 
-    products.forEach(product => {
+        let cart = [];
 
-        productList.innerHTML += `
-            <div class="product">
 
-                <img src="${product.image}" alt="${product.name}">
+        // VALIDATE QUANTITY
 
-                <h3>${product.name}</h3>
+        function getQuantity(inputId) {
 
-                <p class="price">
-                    KSh ${product.price.toLocaleString()}
-                </p>
+            let input = document.getElementById(inputId);
 
-                <label>Quantity:</label><br>
+            let quantity = Number(input.value);
 
-                <input
-                    type="number"
-                    id="quantity-${product.id}"
-                    value="1"
-                    min="1"
-                    max="99999"
-                >
+            if (
+                input.value.trim() === "" ||
+                !Number.isSafeInteger(quantity) ||
+                quantity < 1 ||
+                quantity > 99999
+            ) {
+                alert("Please enter a quantity between 1 and 99,999.");
 
-                <button
-                    class="add-btn"
-                    onclick="addToCart(${product.id})">
-                    Add Item to Cart
-                </button>
+                input.value = 1;
 
-            </div>
-        `;
+                return 0;
+            }
 
-    });
-
-}
-
-// ADD PRODUCTS TO CART
-function addToCart(id) {
-
-    const product = products.find(p => p.id === id);
-
-    const quantityInput = document.getElementById("quantity-" + id);
-
-    const quantity = Number(quantityInput.value);
-
-    if (
-        !Number.isSafeInteger(quantity) ||
-        quantity < 1 ||
-        quantity > 99999
-    ) {
-        alert("Please enter a quantity between 1 and 99,999.");
-        return;
-    }
-
-    let existingItem = cart.find(item => item.id === id);
-
-    if (existingItem) {
-
-        if (existingItem.quantity + quantity > 99999) {
-            alert("Maximum quantity per product is 99,999.");
-            return;
+            return quantity;
         }
 
-        existingItem.quantity += quantity;
 
-    } else {
+        // ADD PRODUCTS TO CART
 
-        cart.push({
-            ...product,
-            quantity: quantity
-        });
+        function addToCart(name, price, inputId) {
 
-    }
+            let quantity = getQuantity(inputId);
 
-    quantityInput.value = 1;
+            if (quantity === 0) {
+                return;
+            }
 
-    displayCart();
+            let existingItem = cart.find(
+                item => item.name === name
+            );
 
-}
+            if (existingItem) {
 
-// DISPLAY CART
-function displayCart() {
+                if (existingItem.quantity + quantity > 99999) {
+                    alert("Maximum quantity allowed is 99,999.");
+                    return;
+                }
 
-    const cartItems = document.getElementById("cart-items");
+                existingItem.quantity += quantity;
 
-    cartItems.innerHTML = "";
+            } else {
 
-    let totalQuantity = 0;
-    let totalPrice = 0;
+                cart.push({
+                    name: name,
+                    price: price,
+                    quantity: quantity
+                });
 
-    if (cart.length === 0) {
+            }
 
-        cartItems.innerHTML =
-            '<p class="empty">Your cart is currently empty.</p>';
+            document.getElementById(inputId).value = 1;
 
-    }
+            displayCart();
 
-    cart.forEach(item => {
+            alert(quantity + " " + name + " added to cart!");
+        }
 
-        const itemTotal = item.price * item.quantity;
 
-        totalQuantity += item.quantity;
-        totalPrice += itemTotal;
+        // DISPLAY CART PRODUCTS
 
-        cartItems.innerHTML += `
+        function displayCart() {
 
-            <div class="cart-item">
+            let cartItems = document.getElementById("cart-items");
 
-                <div>
-                    <strong>${item.name}</strong>
-                    <p>KSh ${item.price.toLocaleString()} each</p>
-                </div>
+            cartItems.innerHTML = "";
 
-                <div>
-                    <label>Quantity:</label>
+            let total = 0;
 
-                    <input
-                        type="number"
-                        min="1"
-                        max="99999"
-                        value="${item.quantity}"
-                        onchange="updateQuantity(${item.id}, this.value)"
-                    >
-                </div>
+            if (cart.length === 0) {
 
-                <div>
-                    <strong>
-                        KSh ${itemTotal.toLocaleString()}
-                    </strong>
-                </div>
+                cartItems.innerHTML =
+                    "<p>Your cart is currently empty.</p>";
 
-                <button
-                    class="remove-btn"
-                    onclick="removeFromCart(${item.id})">
-                    Remove
-                </button>
+            }
 
-            </div>
+            cart.forEach((item, index) => {
 
-        `;
+                let itemTotal = item.price * item.quantity;
 
-    });
+                total += itemTotal;
 
-    document.getElementById("total-quantity").textContent =
-        totalQuantity.toLocaleString();
+                cartItems.innerHTML += `
 
-    document.getElementById("total-price").textContent =
-        totalPrice.toLocaleString("en-KE", {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
-        });
+                    <div class="cart-item">
 
-}
+                        <div>
+                            <strong>${item.name}</strong><br>
 
-// UPDATE CART QUANTITY
-function updateQuantity(id, value) {
+                            KSh ${item.price.toLocaleString()} each
 
-    const quantity = Number(value);
+                            <br>
 
-    if (
-        !Number.isSafeInteger(quantity) ||
-        quantity < 1 ||
-        quantity > 99999
-    ) {
-        alert("Quantity must be between 1 and 99,999.");
-        displayCart();
-        return;
-    }
+                            <strong>
+                                Subtotal: KSh ${itemTotal.toLocaleString()}
+                            </strong>
+                        </div>
 
-    const item = cart.find(item => item.id === id);
+                        <div class="cart-quantity">
 
-    if (item) {
-        item.quantity = quantity;
-    }
+                            <button onclick="changeQuantity(${index}, -1)">
+                                -
+                            </button>
 
-    displayCart();
+                            <span>${item.quantity}</span>
 
-}
+                            <button onclick="changeQuantity(${index}, 1)">
+                                +
+                            </button>
 
-// REMOVE PRODUCT
-function removeFromCart(id) {
+                        </div>
 
-    cart = cart.filter(item => item.id !== id);
+                        <button class="remove"
+                            onclick="removeItem(${index})">
 
-    displayCart();
+                            Remove
 
-}
+                        </button>
 
-// INITIALIZE SHOP
-displayProducts();
-displayCart();
+                    </div>
 
-</script>
+                `;
+
+            });
+
+            document.getElementById("total").innerText =
+                total.toLocaleString();
+
+        }
+
+
+        // INCREASE OR DECREASE CART QUANTITY
+
+        function changeQuantity(index, amount) {
+
+            let item = cart[index];
+
+            if (!item) return;
+
+            if (item.quantity + amount > 99999) {
+                alert("Maximum quantity is 99,999.");
+                return;
+            }
+
+            item.quantity += amount;
+
+            if (item.quantity <= 0) {
+
+                cart.splice(index, 1);
+
+            }
+
+            displayCart();
+
+        }
+
+
+        // REMOVE PRODUCTS FROM CART
+
+        function removeItem(index) {
+
+            cart.splice(index, 1);
+
+            displayCart();
+
+        }
+
+
+        // CHECKOUT
+
+        function checkout() {
+
+            if (cart.length === 0) {
+
+                alert("Your shopping cart is empty!");
+
+                return;
+
+            }
+
+            let total = cart.reduce(
+                (sum, item) =>
+                    sum + item.price * item.quantity,
+                0
+            );
+
+            alert(
+                "Thank you for shopping with us!\n" +
+                "Your total is KSh " + total.toLocaleString()
+            );
+
+        }
+
+    </script>
 
 </body>
- </html>
-    
-
+</html>
   <footer>
     <p>Made by Craig Musyoka in Pathfinder: Web Creator, 2026. Sources are on the About page.</p>
   </footer>
